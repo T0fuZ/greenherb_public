@@ -3,21 +3,27 @@
 > **The first release is in the works. Stay tuned!** Follow the progress on
 > [YouTube](https://www.youtube.com/@t0fuz283) and [Discord](https://discord.gg/8EhVNDVysP).
 
-**A new PlayStation 1 engine for classic survival horror, written from scratch in C.**
+**A new engine for classic survival horror, written from scratch in C, running natively on PC (raw OpenGL) and on PlayStation 1 (original PsyQ 4.6 SDK).**
+On PlayStation 1 the GreenHerb engine has limited features.
 
-GreenHerb runs on real PS1 hardware and emulators. It loads the original game data from
-**your own copy** of the 1996 PlayStation classic (Director's Cut, USA, `SLUS-00551`) and plays it
-with an engine that is faster and open to things the original never did:
+GreenHerb started as a PlayStation 1 engine and is now a native Windows game (OpenGL). It loads
+the original game data from **your own copy** of the 1996 PlayStation classic (Director's Cut, USA,
+`SLUS-00551`) and plays it with an engine that is faster and open to things the original never did:
 
 - Enemies from different games in the same room (with those games' discs, see below)
-- Weapons that were cut or PC-only, now on PS1
+- Weapons that were cut or PC-only
 - New cutscenes, outfits and rooms
 - Gameplay reverse-engineered from the retail game, so it plays the way you remember
+- No PS1 limits on memory, models or textures, so more can happen on screen at once
 
 ## Status
 
-Work in progress. This repository is the public home of GreenHerb: release builds, the
-disc builder and the changelog will appear here. The engine source is not public yet.
+Work in progress. **The first release is for PC (Windows).** The PlayStation 1 version will be
+worked on too, but it comes after the PC release. Unfortunately, the PS1 version will never have
+every feature of the PC engine: the console's memory and speed are too small for some of them.
+
+This repository is the public home of GreenHerb: release builds, the data tool and the changelog
+will appear here. The engine source is not public yet.
 
 ## What you need
 
@@ -34,17 +40,22 @@ the extras are optional and switch on only when you supply that game too:
 
 Without an optional disc, GreenHerb runs fine; that content is simply left out.
 
+The table is not complete. Many game modes and mods need content from **specific versions** of
+the original games, from the first Resident Evil up to and not limited to Code: Veronica. Each
+release will list exactly which games and versions its modes need.
+
 Releases also include **original assets** made by the GreenHerb team (new art, textures, models and
 sounds). These are our own work, not taken from any game, and are credited below.
 
 ## How it will work
 
-A release contains the engine and a builder tool:
+A release contains the Windows executable and a data tool:
 
-1. You point the builder at your disc images (bin/cue, or the PC game folder).
+1. You point the tool at your disc images (bin/cue, or the PC game folder).
 2. It checks each one against known hashes, extracts the files it needs and converts them on
-   your machine.
-3. It writes a bootable GreenHerb disc image for your emulator or console.
+   your machine into a GreenHerb data folder.
+3. You run GreenHerb, which reads that folder directly. No disc image, emulator or console is
+   needed.
 
 ## Follow the development
 
